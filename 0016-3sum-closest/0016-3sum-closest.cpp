@@ -2,22 +2,28 @@ class Solution {
 public:
     int threeSumClosest(vector<int>& nums, int target) {
         sort(nums.begin(),nums.end());
-        int cl=nums[0]+nums[1]+nums[2];
-        for(int i=0;i<nums.size()-2;i++){
-            int l=i+1,r=nums.size()-1;
-            while(l<r){
-                int sum=nums[i]+nums[l]+nums[r];
-                if(abs(sum-target)<abs(cl-target))
-                    cl=sum;
-                if(sum==target){
+        int closest = nums[0] + nums[1] + nums[2];
+        for(int i = 0; i < nums.size() - 2; i++){
+            if(i > 0 && nums[i] == nums[i - 1]){
+                continue;
+            }
+            int j = i + 1, k = nums.size() - 1;
+            while(j < k){
+                int sum = nums[i] + nums[j] + nums[k];
+                if(sum == target){
                     return target;
                 }
-                else if(sum<target)
-                    l++;
-                else
-                    r--;
+                if(abs(sum - target) <= abs(closest - target)){
+                    closest = sum;
+                }
+                if(sum < target) {
+                    j++;
+                }
+                else {
+                    k--;
+                }
             }
         }
-        return cl;
+        return closest;
     }
 };
